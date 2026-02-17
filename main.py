@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.express as px
+from backend import get_data
 
 
 st.title("Weather Forecast for the next days")
@@ -11,8 +12,7 @@ option = st.selectbox("Select data to view",
 st.subheader(f"{option} for the next {days} days in {place}")
 
 
-dates = ["2026-02-10", "2026-02-11", "2026-02-12"]
-temperatures=[10, 11, 15]
+data = get_data(place, days, option)
 
 figure = px.line(x=dates, y=temperatures, labels={"x": "Date", "y": "Temperature (C)"})
 st.plotly_chart(figure)
